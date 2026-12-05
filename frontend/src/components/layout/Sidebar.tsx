@@ -22,7 +22,7 @@ import {
 import { useAuthStore } from "@/store/auth";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { changeLanguage, SUPPORTED_LANGUAGES, type SupportedLanguage } from "@/i18n";
+import { changeLanguage, DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES, type SupportedLanguage } from "@/i18n";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -97,6 +97,7 @@ export function Sidebar({
   };
 
   const langLabels: Record<SupportedLanguage, string> = {
+    vi: t("language.vi"),
     "zh-CN": t("language.zhCN"),
     "zh-TW": t("language.zhTW"),
     en: t("language.en"),
@@ -104,7 +105,7 @@ export function Sidebar({
 
   const currentLanguage = SUPPORTED_LANGUAGES.includes(i18n.language as SupportedLanguage)
     ? (i18n.language as SupportedLanguage)
-    : "zh-CN";
+    : DEFAULT_LANGUAGE;
   const currentLangLabel = langLabels[currentLanguage];
   const actionButtonClassName = cn(
     "flex h-9 items-center justify-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-muted/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 data-[state=open]:bg-muted/80 data-[state=open]:text-foreground",

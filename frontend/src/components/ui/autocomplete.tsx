@@ -2,6 +2,7 @@ import * as React from "react";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { Check } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export type AutoCompleteOption = {
   value: string;
@@ -49,7 +50,7 @@ export const AutoCompleteInput = React.forwardRef<HTMLInputElement, AutoComplete
       onChange,
       options,
       maxOptions,
-      emptyText = "No match",
+      emptyText,
       className,
       dropdownClassName,
       inputClassName,
@@ -61,6 +62,8 @@ export const AutoCompleteInput = React.forwardRef<HTMLInputElement, AutoComplete
     },
     ref,
   ) => {
+    const { t } = useTranslation();
+    const resolvedEmptyText = emptyText ?? t("common.noMatch");
     const containerRef = React.useRef<HTMLDivElement | null>(null);
     const [isOpen, setIsOpen] = React.useState(false);
     const [searchQuery, setSearchQuery] = React.useState("");
@@ -150,7 +153,7 @@ export const AutoCompleteInput = React.forwardRef<HTMLInputElement, AutoComplete
                 })}
               </div>
             ) : (
-              <div className="px-3 py-2 text-sm text-muted-foreground">{emptyText}</div>
+              <div className="px-3 py-2 text-sm text-muted-foreground">{resolvedEmptyText}</div>
             )}
           </div>
         )}
@@ -168,7 +171,7 @@ export const MultiSelectAutoCompleteInput = React.forwardRef<HTMLInputElement, M
       onChange,
       options,
       maxOptions,
-      emptyText = "No match",
+      emptyText,
       className,
       dropdownClassName,
       inputClassName,
@@ -182,6 +185,8 @@ export const MultiSelectAutoCompleteInput = React.forwardRef<HTMLInputElement, M
     },
     ref,
   ) => {
+    const { t } = useTranslation();
+    const resolvedEmptyText = emptyText ?? t("common.noMatch");
     const containerRef = React.useRef<HTMLDivElement | null>(null);
     const inputRef = React.useRef<HTMLInputElement | null>(null);
     const [isOpen, setIsOpen] = React.useState(false);
@@ -337,7 +342,7 @@ export const MultiSelectAutoCompleteInput = React.forwardRef<HTMLInputElement, M
                 })}
               </div>
             ) : (
-              <div className="px-3 py-2 text-sm text-muted-foreground">{emptyText}</div>
+              <div className="px-3 py-2 text-sm text-muted-foreground">{resolvedEmptyText}</div>
             )}
           </div>
         )}

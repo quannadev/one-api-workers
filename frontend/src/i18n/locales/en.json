@@ -105,6 +105,8 @@
     "login": "Login",
     "loginSuccess": "Login successful",
     "loginFailed": "Invalid admin token",
+    "authFailed": "Authentication failed",
+    "verificationFailed": "Verification failed",
     "verificationSent": "Verification code sent to Telegram",
     "verificationResent": "Verification code resent to Telegram",
     "sessionMissing": "Verification session not found, please try again",
@@ -335,7 +337,10 @@
     "breakdownEmpty": "No ranking data for the current time range",
     "breakdownSuccessRate": "Success {{rate}}",
     "breakdownTokens": "Tokens {{count}}",
-    "breakdownCost": "Cost {{cost}}"
+    "breakdownCost": "Cost {{cost}}",
+    "chartRequests": "Requests",
+    "chartTotalCost": "Total Cost",
+    "chartBarAriaLabel": "{{label}}, {{requests}} requests, {{cost}}"
   },
   "usageLogs": {
     "title": "Usage Logs",
@@ -513,6 +518,7 @@
     "backHome": "Back to Home"
   },
   "language": {
+    "vi": "Tiếng Việt",
     "zhCN": "简体",
     "zhTW": "繁體",
     "en": "EN"
@@ -523,6 +529,8 @@
     "notFound": "The requested resource was not found",
     "serverError": "Internal server error",
     "serviceUnavailable": "Service temporarily unavailable, please try again later",
-    "networkError": "Network connection failed, please check your connection"
+    "networkError": "Network connection failed, please check your connection",
+    "requestFailed": "Request failed: {{status}}",
+    "streamUnavailable": "Response stream is not available"
   }
 }

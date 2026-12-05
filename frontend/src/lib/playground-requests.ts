@@ -1,6 +1,6 @@
 export function buildPlaygroundBody(json: string, model: string): Record<string, unknown> {
   const value: unknown = JSON.parse(json || '{}')
-  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Request body must be a JSON object')
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error('Nội dung yêu cầu phải là một đối tượng JSON')
   return { ...value, model }
 }
 

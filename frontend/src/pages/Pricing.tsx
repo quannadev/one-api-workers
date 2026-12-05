@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 import { Check, FileJson, FileText, RefreshCw, Search } from "lucide-react";
 import { PageContainer } from "@/components/ui/page-container";
 import { useTranslation } from "react-i18next";
-import i18n from "@/i18n";
+import i18n, { getLocaleString } from "@/i18n";
 
 type EditMode = "cards" | "json";
 type PricingField = "input" | "output" | "cache";
@@ -258,7 +258,7 @@ const buildModelChannelMap = (channels: Channel[]): Map<string, ChannelRef[]> =>
               return right.weight - left.weight;
             }
 
-            return left.label.localeCompare(right.label, "zh-CN");
+            return left.label.localeCompare(right.label, getLocaleString());
           });
           channelMap.set(model.name, next);
         }
@@ -296,7 +296,7 @@ const buildModelTokenMap = (tokens: Token[], modelChannelMap: Map<string, Channe
       const next = [...(tokenMap.get(model) || [])];
       if (!next.some((item) => item.key === token.key)) {
         next.push(tokenRef);
-        next.sort((left, right) => left.label.localeCompare(right.label, "zh-CN"));
+        next.sort((left, right) => left.label.localeCompare(right.label, getLocaleString()));
         tokenMap.set(model, next);
       }
     });
@@ -331,7 +331,7 @@ const buildPricingRows = (
       if (leftIsSystem !== rightIsSystem) {
         return leftIsSystem ? -1 : 1;
       }
-      return left.localeCompare(right, "zh-CN");
+      return left.localeCompare(right, getLocaleString());
     })
     .map((model) => createDefaultPricingRow(model, config[model]));
 };
@@ -552,7 +552,7 @@ export function Pricing() {
         } satisfies AutoCompleteOption;
       })
       .filter((option) => option !== null)
-      .sort((left, right) => (left.label || left.value).localeCompare(right.label || right.value, "zh-CN"));
+      .sort((left, right) => (left.label || left.value).localeCompare(right.label || right.value, getLocaleString()));
   }, [channelsQuery.data]);
 
   const tokenOptions = useMemo<AutoCompleteOption[]>(() => {
@@ -569,7 +569,7 @@ export function Pricing() {
           keywords: [token.key, label, ...channelKeys].filter(Boolean),
         } satisfies AutoCompleteOption;
       })
-      .sort((left, right) => (left.label || left.value).localeCompare(right.label || right.value, "zh-CN"));
+      .sort((left, right) => (left.label || left.value).localeCompare(right.label || right.value, getLocaleString()));
   }, [tokensQuery.data]);
 
   const billingModeOptions = useMemo<AutoCompleteOption[]>(() => {

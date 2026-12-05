@@ -105,6 +105,8 @@
     "login": "登入",
     "loginSuccess": "登入成功",
     "loginFailed": "管理員令牌無效",
+    "authFailed": "身分驗證失敗",
+    "verificationFailed": "驗證失敗",
     "verificationSent": "驗證碼已傳送至 Telegram",
     "verificationResent": "驗證碼已重新傳送至 Telegram",
     "sessionMissing": "驗證碼工作階段不存在，請重新取得",
@@ -335,7 +337,10 @@
     "breakdownEmpty": "當前時間範圍暫無維度排行資料",
     "breakdownSuccessRate": "成功率 {{rate}}",
     "breakdownTokens": "消耗 {{count}}",
-    "breakdownCost": "費用 {{cost}}"
+    "breakdownCost": "費用 {{cost}}",
+    "chartRequests": "請求數",
+    "chartTotalCost": "總費用",
+    "chartBarAriaLabel": "{{label}}，{{requests}} 次請求，{{cost}}"
   },
   "usageLogs": {
     "title": "使用日誌",
@@ -513,6 +518,7 @@
     "backHome": "返回首頁"
   },
   "language": {
+    "vi": "Tiếng Việt",
     "zhCN": "简体",
     "zhTW": "繁體",
     "en": "EN"
@@ -523,6 +529,8 @@
     "notFound": "請求的資源不存在",
     "serverError": "伺服器內部錯誤",
     "serviceUnavailable": "服務暫時不可用，請稍後重試",
-    "networkError": "網路連線失敗，請檢查網路"
+    "networkError": "網路連線失敗，請檢查網路",
+    "requestFailed": "請求失敗：{{status}}",
+    "streamUnavailable": "回應串流不可用"
   }
 }

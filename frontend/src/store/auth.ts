@@ -53,7 +53,7 @@ export const useAuthStore = create<AuthState>((set) => ({
       set({
         isAuthenticated: false,
         isLoading: false,
-        error: error instanceof Error ? error.message : 'Authentication failed',
+        error: error instanceof Error ? error.message : i18n.t('auth.authFailed'),
       })
       throw error
     }
@@ -77,7 +77,7 @@ export const useAuthStore = create<AuthState>((set) => ({
       set({
         isAuthenticated: false,
         isLoading: false,
-        error: error instanceof Error ? error.message : 'Verification failed',
+        error: error instanceof Error ? error.message : i18n.t('auth.verificationFailed'),
       })
       throw error
     }

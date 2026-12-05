@@ -97,7 +97,7 @@ async function responseInterceptor(response: Response, behavior: RequestBehavior
       }
     } catch {
       // 不是 JSON，直接使用文本
-      errorMessage = responseText || `Request failed: ${response.status}`
+      errorMessage = responseText || i18n.t('apiClient.requestFailed', { status: response.status })
     }
 
     const error = new ApiError(errorMessage, response.status)
@@ -374,7 +374,7 @@ export const apiClient = {
     }
 
     if (!response.body) {
-      throw new ApiError('Response stream is not available', response.status)
+      throw new ApiError(i18n.t('apiClient.streamUnavailable'), response.status)
     }
 
     const reader = response.body.getReader()

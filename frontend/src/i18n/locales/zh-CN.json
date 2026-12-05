@@ -105,6 +105,8 @@
     "login": "登录",
     "loginSuccess": "登录成功",
     "loginFailed": "管理员令牌无效",
+    "authFailed": "身份验证失败",
+    "verificationFailed": "验证失败",
     "verificationSent": "验证码已发送到 Telegram",
     "verificationResent": "验证码已重新发送到 Telegram",
     "sessionMissing": "验证码会话不存在，请重新获取",
@@ -335,7 +337,10 @@
     "breakdownEmpty": "当前时间范围暂无维度排行数据",
     "breakdownSuccessRate": "成功率 {{rate}}",
     "breakdownTokens": "消耗 {{count}}",
-    "breakdownCost": "费用 {{cost}}"
+    "breakdownCost": "费用 {{cost}}",
+    "chartRequests": "请求数",
+    "chartTotalCost": "总费用",
+    "chartBarAriaLabel": "{{label}}，{{requests}} 次请求，{{cost}}"
   },
   "usageLogs": {
     "title": "使用日志",
@@ -513,6 +518,7 @@
     "backHome": "返回首页"
   },
   "language": {
+    "vi": "Tiếng Việt",
     "zhCN": "简体",
     "zhTW": "繁體",
     "en": "EN"
@@ -523,6 +529,8 @@
     "notFound": "请求的资源不存在",
     "serverError": "服务器内部错误",
     "serviceUnavailable": "服务暂时不可用，请稍后重试",
-    "networkError": "网络连接失败，请检查网络"
+    "networkError": "网络连接失败，请检查网络",
+    "requestFailed": "请求失败：{{status}}",
+    "streamUnavailable": "响应流不可用"
   }
 }
